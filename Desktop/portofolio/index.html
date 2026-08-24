@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>seu.dev — Desenvolvimento Web High-End & Performance</title>
+    <meta name="description"
+        content="Desenvolvimento de sites profissionais, landing pages de alta conversão e lojas virtuais modernas. Design exclusivo, código ultra-rápido e focado em resultados.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="seu.dev — Criação de Sites Profissionais e Modernos">
+    <meta property="og:description"
+        content="Transforme sua presença digital com sites ultra-rápidos, responsivos e focados em converter visitantes em clientes.">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* Color Palette */
+            --bg-dark: #07090E;
+            --bg-surface: #0E121E;
+            --bg-card: rgba(18, 24, 38, 0.75);
+            --bg-card-hover: rgba(28, 36, 56, 0.85);
+
+            --border-dim: rgba(255, 255, 255, 0.07);
+            --border-focus: rgba(99, 102, 241, 0.4);
+            --border-glow: rgba(139, 92, 246, 0.3);
+
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --text-dimmed: #64748B;
+
+            --accent-indigo: #6366F1;
+            --accent-violet: #8B5CF6;
+            --accent-cyan: #06B6D4;
+            --accent-emerald: #10B981;
+            --accent-amber: #F59E0B;
+            --accent-rose: #F43F5E;
+
+            --gradient-accent: linear-gradient(135deg, var(--accent-indigo), var(--accent-violet));
+            --gradient-glow: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(139, 92, 246, 0.15));
+            --gradient-cyan: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            --radius-xl: 24px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --radius-full: 9999px;
+
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            color-scheme: dark;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            position: relative;
+        }
+
+        /* Ambient Cursor Spotlight */
+        #spotlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.05) 45%, transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            transition: opacity 0.5s var(--ease-out);
+        }
+
+        /* Background Grid Overlay */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(circle at 50% 30%, black 40%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at 50% 30%, black 40%, transparent 80%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        ::selection {
+            background: var(--accent-indigo);
+            color: #ffffff;
+        }
+
+        /* Typography Utilities */
+        .font-display {
+            font-family: var(--font-display);
+        }
+
+        .font-mono {
+            font-family: var(--font-mono);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #FFFFFF 20%, #A5B4FC 60%, #818CF8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-accent {
+            background: linear-gradient(135deg, #818CF8, #C084FC, #38BDF8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Layout Container */
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        section {
+            position: relative;
+            padding: 100px 0;
+        }
+
+        /* Components & Badges */
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            color: #A5B4FC;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-indigo);
+            box-shadow: 0 0 10px var(--accent-indigo);
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-dim);
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            transition: all 0.25s var(--ease-out);
+        }
+
+        .tag:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            color: var(--text-main);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-dim);
+            border-radius: var(--radius-lg);
+            transition: transform 0.4s var(--ease-out), border-color 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+        }
+
+        .glass-card:hover {
+            border-color: var(--border-focus);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 30px -10px rgba(99, 102, 241, 0.15);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-full);
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            transition: all 0.3s var(--ease-out);
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s var(--ease-out);
+        }
+
+        .btn:hover::after {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 35px -5px rgba(99, 102, 241, 0.55);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--border-dim);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-emerald {
+            background: linear-gradient(135deg, #059669, #10B981);
+            color: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.35);
+        }
+
+        .btn-emerald:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 35px -5px rgba(16, 185, 129, 0.5);
+        }
+
+        .btn-sm {
+            padding: 9px 18px;
+            font-size: 13.5px;
+        }
+
+        .btn-lg {
+            padding: 18px 36px;
+            font-size: 16px;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.3s var(--ease-out);
+        }
+
+        .btn:hover svg.arrow {
+            transform: translateX(4px);
+        }
+
+        /* Nav Header */
+        .nav-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 0;
+            transition: all 0.35s var(--ease-out);
+        }
+
+        .nav-header.scrolled {
+            padding: 12px 0;
+            background: rgba(7, 9, 14, 0.82);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border-bottom: 1px solid var(--border-dim);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 22px;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent-violet);
+        }
+
+        .logo-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent-emerald);
+            box-shadow: 0 0 12px var(--accent-emerald);
+            animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            color: #6EE7B7;
+            font-size: 12.5px;
+            font-family: var(--font-mono);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--text-muted);
+            font-size: 13.5px;
+            font-family: var(--font-mono);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: var(--radius-full);
+            transition: all 0.25s var(--ease-out);
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .burger-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+        }
+
+        /* Mobile Drawer Menu */
+        .mobile-drawer {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 9, 14, 0.96);
+            backdrop-filter: blur(24px);
+            z-index: 99;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px);
+            transition: all 0.35s var(--ease-out);
+        }
+
+        .mobile-drawer.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .mobile-drawer a {
+            font-family: var(--font-display);
+            font-size: 24px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding-top: 170px;
+            padding-bottom: 110px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-display);
+            font-size: clamp(40px, 5vw, 64px);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+        }
+
+        .hero-content p.lead {
+            font-size: 18px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 36px;
+            max-width: 560px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 44px;
+        }
+
+        .hero-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border-dim);
+        }
+
+        .stat-card b {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 700;
+            color: #ffffff;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .stat-card span {
+            font-size: 12px;
+            font-family: var(--font-mono);
+            color: var(--text-dimmed);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        /* Hero Mac Browser Simulator */
+        .browser-window {
+            background: #0D111A;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), 0 0 40px -10px rgba(99, 102, 241, 0.2);
+            transition: transform 0.5s var(--ease-out);
+        }
+
+        .browser-window:hover {
+            transform: translateY(-6px);
+        }
+
+        .browser-header {
+            background: #141A28;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .browser-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-red {
+            background: #FF5F56;
+        }
+
+        .dot-yellow {
+            background: #FFBD2E;
+        }
+
+        .dot-green {
+            background: #27C93F;
+        }
+
+        .browser-address-bar {
+            flex: 1;
+            background: #090D16;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow: hidden;
+        }
+
+        .browser-address-bar svg {
+            color: var(--accent-emerald);
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
+        }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 2px;
+            height: 14px;
+            background: var(--accent-violet);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .browser-tabs {
+            display: flex;
+            gap: 4px;
+        }
+
+        .browser-tab {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-dimmed);
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.03);
+            transition: all 0.2s;
+        }
+
+        .browser-tab.active {
+            background: var(--accent-indigo);
+            color: #ffffff;
+        }
+
+        .browser-body {
+            position: relative;
+            aspect-ratio: 16 / 11;
+            background: #000000;
+            overflow: hidden;
+        }
+
+        .browser-body img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-out), opacity 0.4s var(--ease-out);
+        }
+
+        .preview-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 20px;
+            background: linear-gradient(to top, rgba(7, 9, 14, 0.95) 20%, transparent 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .preview-caption span {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Section Header */
+        .section-head {
+            max-width: 680px;
+            margin-bottom: 60px;
+        }
+
+        .section-head h2 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 3.8vw, 48px);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -0.01em;
+        }
+
+        .section-head p {
+            color: var(--text-muted);
+            font-size: 17px;
+            margin-top: 16px;
+        }
+
+        .section-head.center {
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Filter Tabs */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 22px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-dim);
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--gradient-accent);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 8px 20px -5px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Project Case Cards */
+        .projects-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .project-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            transition: all 0.4s var(--ease-out);
+        }
+
+        .project-card:hover {
+            border-color: rgba(99, 102, 241, 0.35);
+            box-shadow: 0 25px 50px -20px rgba(0, 0, 0, 0.6), 0 0 35px -10px rgba(99, 102, 241, 0.15);
+        }
+
+        .project-card:nth-child(even) .project-preview {
+            order: -1;
+        }
+
+        .project-info .case-num {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent-cyan);
+            letter-spacing: 0.1em;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .project-info h3 {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .project-info p.description {
+            color: var(--text-muted);
+            font-size: 15.5px;
+            line-height: 1.65;
+            margin-bottom: 24px;
+        }
+
+        .metrics-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .metric-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 13px;
+            color: #E2E8F0;
+        }
+
+        .metric-badge svg {
+            color: var(--accent-emerald);
+            width: 14px;
+            height: 14px;
+        }
+
+        .project-preview {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-dim);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-preview img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-out);
+        }
+
+        .project-card:hover .project-preview img {
+            transform: scale(1.04);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            padding: 36px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            transition: all 0.35s var(--ease-out);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-accent);
+            opacity: 0;
+            transition: opacity 0.35s var(--ease-out);
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-focus);
+            background: var(--bg-card-hover);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+            color: var(--accent-indigo);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 14.5px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .service-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .service-list li {
+            font-size: 13px;
+            color: var(--text-dimmed);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .service-list li::before {
+            content: '✓';
+            color: var(--accent-emerald);
+            font-weight: bold;
+        }
+
+        /* Process Timeline */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            position: relative;
+        }
+
+        .timeline-card {
+            padding: 32px 24px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            position: relative;
+        }
+
+        .timeline-step {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 14px;
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .timeline-card h3 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .timeline-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+        /* Interactive Budget Calculator Widget */
+        .calculator-card {
+            background: linear-gradient(135deg, rgba(14, 18, 30, 0.95), rgba(20, 26, 44, 0.95));
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            box-shadow: 0 30px 70px -25px rgba(0, 0, 0, 0.8), 0 0 50px -10px rgba(99, 102, 241, 0.2);
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .calc-options-title {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--accent-indigo);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+
+        .calc-radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .calc-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-dim);
+            cursor: pointer;
+            transition: all 0.25s var(--ease-out);
+        }
+
+        .calc-option:hover {
+            border-color: var(--accent-indigo);
+            background: rgba(99, 102, 241, 0.06);
+        }
+
+        .calc-option.selected {
+            border-color: var(--accent-indigo);
+            background: rgba(99, 102, 241, 0.14);
+            box-shadow: 0 0 20px -5px rgba(99, 102, 241, 0.3);
+        }
+
+        .calc-option-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .calc-option-info p {
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .calc-price-tag {
+            font-family: var(--font-mono);
+            font-weight: 600;
+            color: var(--accent-cyan);
+            font-size: 15px;
+        }
+
+        .calc-extras-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .calc-extra-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-dim);
+            font-size: 13px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+        }
+
+        .calc-extra-item input {
+            accent-color: var(--accent-indigo);
+            width: 16px;
+            height: 16px;
+        }
+
+        .calc-result-box {
+            background: rgba(7, 9, 14, 0.7);
+            border: 1px solid var(--border-dim);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .calc-result-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .calc-total-display {
+            font-family: var(--font-display);
+            font-size: 42px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .calc-delivery-estimate {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--accent-emerald);
+            margin-bottom: 24px;
+        }
+
+        /* FAQ Accordion */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            border-radius: var(--radius-lg);
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+
+        .faq-item.open {
+            border-color: var(--border-focus);
+        }
+
+        .faq-question {
+            padding: 22px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .faq-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s var(--ease-out);
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+            background: var(--accent-indigo);
+        }
+
+        .faq-answer {
+            padding: 0 28px 22px;
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        /* Contact & CTA Section */
+        .contact-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .contact-method-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.3s var(--ease-out);
+        }
+
+        .contact-method-card:hover {
+            border-color: var(--accent-indigo);
+            transform: translateX(6px);
+        }
+
+        .method-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .method-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--accent-indigo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .method-info span.title {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-dimmed);
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .method-info span.val {
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-dim);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent-indigo);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0 30px;
+            background: #04060A;
+            border-top: 1px solid var(--border-dim);
+            font-size: 14px;
+            color: var(--text-dimmed);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .back-to-top {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-dim);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-to-top:hover {
+            background: var(--accent-indigo);
+            color: #fff;
+            transform: translateY(-4px);
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 14px 22px;
+            border-radius: var(--radius-md);
+            background: #10B981;
+            color: #ffffff;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 15px 30px -10px rgba(16, 185, 129, 0.5);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s var(--ease-spring);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Animations */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+        }
+
+        [data-reveal].in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 1024px) {
+            .hero-grid-layout {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content p.lead {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-ctas {
+                justify-content: center;
+            }
+
+            .hero-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .project-card {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .project-card:nth-child(even) .project-preview {
+                order: 0;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .timeline-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .calc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-box {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .burger-btn {
+                display: flex;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calc-extras-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 70px 0;
+            }
+
+            .hero-section {
+                padding-top: 130px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Ambient Mouse Spotlight -->
+    <div id="spotlight"></div>
+    <div class="bg-grid"></div>
+
+    <!-- ================= NAVIGATION ================= -->
+    <header class="nav-header" id="navbar">
+        <div class="container nav-inner">
+            <a href="#inicio" class="logo">
+                <span class="logo-dot"></span>
+                seu<span>.dev</span>
+            </a>
+
+            <div class="status-badge">
+                <span>🟢 Disponível para projetos</span>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#orcamento">Calculadora</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <a href="#orcamento" class="btn btn-primary btn-sm">
+                    <span>Solicitar Orçamento</span>
+                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                </a>
+                <button class="burger-btn" id="burgerBtn" aria-label="Abrir Menu">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#inicio" onclick="closeDrawer()">Início</a>
+        <a href="#sobre" onclick="closeDrawer()">Sobre mim</a>
+        <a href="#projetos" onclick="closeDrawer()">Projetos</a>
+        <a href="#servicos" onclick="closeDrawer()">Serviços</a>
+        <a href="#orcamento" onclick="closeDrawer()">Calculadora</a>
+        <a href="#faq" onclick="closeDrawer()">Perguntas Frequentes</a>
+        <a href="#contato" onclick="closeDrawer()">Contato</a>
+    </div>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero-section" id="inicio">
+        <div class="container hero-grid-layout">
+            <div class="hero-content" data-reveal>
+                <div class="eyebrow">// DESENVOLVIMENTO WEB HIGH-END</div>
+                <h1>Sites modernos que transmitem <span class="text-gradient-accent">autoridade</span> e convertem
+                    visitantes em clientes.</h1>
+                <p class="lead">Crio experiências digitais personalizadas com design exclusivo, carregamento em
+                    milissegundos e foco em alavancar seu negócio na internet.</p>
+
+                <div class="hero-ctas">
+                    <a href="#projetos" class="btn btn-primary btn-lg">
+                        Explorar Meus Projetos
+                        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round">
+                            <path d="M12 5v14M6 13l6 6 6-6" />
+                        </svg>
+                    </a>
+                    <a href="#orcamento" class="btn btn-secondary btn-lg">
+                        Simular Orçamento Instantâneo
+                    </a>
+                </div>
+
+                <div class="hero-stats-grid">
+                    <div class="stat-card">
+                        <b>03+</b>
+                        <span>Cases de Sucesso</span>
+                    </div>
+                    <div class="stat-card">
+                        <b>100%</b>
+                        <span>Mobile Responsivo</span>
+                    </div>
+                    <div class="stat-card">
+                        <b>&lt; 0.8s</b>
+                        <span>Foco em Velocidade</span>
+                    </div>
+                    <div class="stat-card">
+                        <b>5.0 ★</b>
+                        <span>Satisfação Garantida</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Interactive macOS Safari Simulator -->
+            <div class="browser-window" data-reveal>
+                <div class="browser-header">
+                    <div class="browser-dots">
+                        <span class="browser-dot dot-red"></span>
+                        <span class="browser-dot dot-yellow"></span>
+                        <span class="browser-dot dot-green"></span>
+                    </div>
+                    <div class="browser-address-bar">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                        </svg>
+                        <span id="typedUrl">levy-barber.vercel.app</span>
+                        <span class="cursor-blink"></span>
+                    </div>
+                    <div class="browser-tabs">
+                        <span class="browser-tab active" onclick="switchHeroPreview(0)">Levy</span>
+                        <span class="browser-tab" onclick="switchHeroPreview(1)">Estética</span>
+                        <span class="browser-tab" onclick="switchHeroPreview(2)">Carla</span>
+                    </div>
+                </div>
+                <div class="browser-body">
+                    <img id="heroMockImg"
+                        src="https://images.unsplash.com/photo-1593702295094-aea22597af65?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        alt="Demonstração de projeto em destaque">
+                    <div class="preview-caption">
+                        <span id="heroMockCaption">Case #1: Barbearia Alfa & Agendamento</span>
+                        <a href="https://levy-barber.vercel.app/" target="_blank" rel="noopener"
+                            class="btn btn-secondary btn-sm" style="padding:4px 10px; font-size:11px;">Ver Ao Vivo ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SOBRE MIM ================= -->
+    <section id="sobre">
+        <div class="container">
+            <div class="section-head" data-reveal>
+                <div class="eyebrow">// QUEM SOU EU</div>
+                <h2>Engenharia de software com olhar de designer.</h2>
+                <p>Desenvolvo plataformas web do zero priorizando performance, acessibilidade e SEO para garantir que
+                    seu site se destaque no Google e converta visitantes.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;" data-reveal>
+                <div class="glass-card" style="padding: 40px;">
+                    <h3 style="font-family: var(--font-display); font-size: 24px; margin-bottom: 20px;">Pilares de Cada
+                        Projeto</h3>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 16px;">
+                        <li style="display: flex; gap: 14px;">
+                            <div
+                                style="width: 32px; height: 32px; border-radius: 8px; background: rgba(99,102,241,0.15); color: var(--accent-indigo); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold;">
+                                01</div>
+                            <div>
+                                <strong style="color: var(--text-main); display: block;">Design Exclusivo Sob
+                                    Medida</strong>
+                                <span style="color: var(--text-muted); font-size: 14px;">Sem templates pré-prontos ou
+                                    sites genéricos. Cada layout é criado pensado na essência da sua marca.</span>
+                            </div>
+                        </li>
+                        <li style="display: flex; gap: 14px;">
+                            <div
+                                style="width: 32px; height: 32px; border-radius: 8px; background: rgba(139,92,246,0.15); color: var(--accent-violet); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold;">
+                                02</div>
+                            <div>
+                                <strong style="color: var(--text-main); display: block;">Velocidade Extrema (&lt;
+                                    1s)</strong>
+                                <span style="color: var(--text-muted); font-size: 14px;">Código limpo e otimizado para
+                                    que o seu site abra de forma instantânea em qualquer conexão 4G/5G.</span>
+                            </div>
+                        </li>
+                        <li style="display: flex; gap: 14px;">
+                            <div
+                                style="width: 32px; height: 32px; border-radius: 8px; background: rgba(6,182,212,0.15); color: var(--accent-cyan); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold;">
+                                03</div>
+                            <div>
+                                <strong style="color: var(--text-main); display: block;">Foco Total em Resultados e
+                                    Conversão</strong>
+                                <span style="color: var(--text-muted); font-size: 14px;">Chamadas para ação (CTAs)
+                                    estratégicas para fazer o cliente entrar em contato direto pelo seu WhatsApp.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card"
+                    style="padding: 40px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3 style="font-family: var(--font-display); font-size: 24px; margin-bottom: 20px;">Tecnologias
+                            & Ferramentas</h3>
+                        <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 24px;">Utilizo as
+                            tecnologias mais modernas do ecossistema frontend para garantir longevidade e facilidade de
+                            manutenção.</p>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                            <span class="tag">HTML5 Semântico</span>
+                            <span class="tag">CSS3 / Tailwind</span>
+                            <span class="tag">JavaScript ES6+</span>
+                            <span class="tag">React.js</span>
+                            <span class="tag">Next.js</span>
+                            <span class="tag">UI/UX Design</span>
+                            <span class="tag">SEO Otimização</span>
+                            <span class="tag">WhatsApp API</span>
+                            <span class="tag">Vercel Deployment</span>
+                            <span class="tag">Git / GitHub</span>
+                        </div>
+                    </div>
+
+                    <div
+                        style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border-dim); display: flex; align-items: center; justify-content: space-between;">
+                        <span style="font-family: var(--font-mono); font-size: 13px; color: var(--text-dimmed);">Status
+                            de Atendimento</span>
+                        <span
+                            style="font-family: var(--font-mono); font-size: 13px; color: var(--accent-emerald); font-weight: 600;">Aceitando
+                            projetos este mês</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PROJETOS / CASES ================= -->
+    <section id="projetos" style="background: rgba(14, 18, 30, 0.4);">
+        <div class="container">
+            <div class="section-head center" data-reveal>
+                <div class="eyebrow">// PORTFÓLIO DE CASES</div>
+                <h2>Projetos de impacto que geram resultados reais.</h2>
+                <p>Conheça alguns dos sites desenvolvidos com identidades marcantes e arquitetura focada em conversão.
+                </p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-bar" data-reveal>
+                <button class="filter-btn active" onclick="filterProjects('todos', this)">Todos os Projetos</button>
+                <button class="filter-btn" onclick="filterProjects('barbearia', this)">Barbearia</button>
+                <button class="filter-btn" onclick="filterProjects('estetica', this)">Estética & Beleza</button>
+                <button class="filter-btn" onclick="filterProjects('ecommerce', this)">E-commerce</button>
+            </div>
+
+            <div class="projects-grid">
+
+                <!-- Case 1: Levy Barber -->
+                <div class="project-card" data-category="barbearia" data-reveal>
+                    <div class="project-info">
+                        <span class="case-num">CASE #01 — INSTITUCIONAL & AGENDAMENTO</span>
+                        <h3>Levy Barber</h3>
+                        <span class="tag" style="margin-bottom: 16px;">Barbearia · Agendamento Online</span>
+                        <p class="description">Site desenvolvido para barbearia com identidade marcante e urbana. Possui
+                            layout escuro de alto contraste, apresentação completa dos serviços, tabela de preços,
+                            galeria de cortes e botão direto para agendamento.</p>
+
+                        <div class="metrics-row">
+                            <span class="metric-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M13 2L4.5 14H12l-1 8 8.5-12H12l1-8z" />
+                                </svg>
+                                Velocidade: 0.3s
+                            </span>
+                            <span class="metric-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 13l4 4L19 7" />
+                                </svg>
+                                100% Responsivo
+                            </span>
+                            <span class="metric-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                </svg>
+                                Conversão WhatsApp
+                            </span>
+                        </div>
+
+                        <div style="display: flex; gap: 14px;">
+                            <a href="https://levy-barber.vercel.app/" target="_blank" rel="noopener"
+                                class="btn btn-primary btn-sm">
+                                Visitar Site Ao Vivo ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-preview">
+                        <img src="https://images.unsplash.com/photo-1593702295094-aea22597af65?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                            alt="Levy Barber Preview">
+                    </div>
+                </div>
+
+                <!-- Case 2: Estética BR -->
+                <div class="project-card" data-category="estetica" data-reveal>
+                    <div class="project-info">
+                        <span class="case-num">CASE #02 — ESTÉTICA LUXO</span>
+                        <h3>Estética BR</h3>
+                        <span class="tag" style="margin-bottom: 16px;">Clínica de Estética & Beleza</span>
+                        <p class="description">Plataforma desenvolvida para uma clínica de estética avançada. Apresenta
+                            um design refinado em tons champagne e dourado, transmitindo sofisticação, higiene e
+                            profissionalismo. Organização intuitiva de procedimentos e equipe.</p>
+
+                        <div class="metrics-row">
+                            <span class="metric-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2l2.9 6.3L21 9l-5 4.6L17.5 21 12 17.6 6.5 21 8 13.6 3 9l6.1-.7z" />
+                                </svg>
+                                Design Premium High-End
+                            </span>
+                            <span class="metric-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 13l4 4L19 7" />
+                                </svg>
+                                Catálogo de Procedimentos
+                            </span>
+                        </div>
+
+                        <div style="display: flex; gap: 14px;">
+                            <a href="https://estetica-br.vercel.app/" target="_blank" rel="noopener"
+                                class="btn btn-primary btn-sm">
+                                Visitar Site Ao Vivo ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-preview">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1200&auto=format&fit=crop"
+                            alt="Estética BR Preview">
+                    </div>
+                </div>
+
+                <!-- Case 3: Carla Lojas -->
+                <div class="project-card" data-category="ecommerce" data-reveal>
+                    <div class="project-info">
+                        <span class="case-num">CASE #03 — E-COMMERCE MODA</span>
+                        <h3>Carla Lojas</h3>
+                        <span class="tag" style="margin-bottom: 16px;">Moda Feminina · Loja Virtual</span>
+                        <p class="description">E-commerce moderno com vitrine de produtos, seções de categorias, sacola
+                            de compras interativa em tempo real e fechamento de pedido automatizado via WhatsApp para
+                            acelerar as vendas.</p>
+
+                        <div class="metrics-row">
+                            <span class="metric-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="9" cy="21" r="1" />
+                                    <circle cx="20" cy="21" r="1" />
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                                </svg>
+                                Carrinho Interativo
+                            </span>
+                            <span class="metric-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg>
+                                Checkout no WhatsApp
+                            </span>
+                        </div>
+
+                        <div style="display: flex; gap: 14px;">
+                            <a href="https://carla-lojasss.vercel.app/" target="_blank" rel="noopener"
+                                class="btn btn-primary btn-sm">
+                                Visitar Loja Ao Vivo ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-preview">
+                        <img src="https://images.unsplash.com/photo-1750603247133-1fd1b4e4aca4?fm=jpg&q=80&w=1000&auto=format&fit=crop"
+                            alt="Carla Lojas Preview">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SERVIÇOS ================= -->
+    <section id="servicos">
+        <div class="container">
+            <div class="section-head" data-reveal>
+                <div class="eyebrow">// SERVIÇOS ESPECIALIZADOS</div>
+                <h2>Soluções completas para posicionar sua empresa na internet.</h2>
+            </div>
+
+            <div class="services-grid">
+
+                <div class="service-card" data-reveal>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
+                    </div>
+                    <h3>Sites Institucionais</h3>
+                    <p>Sites corporativos modernos para apresentar sua empresa, serviços e diferenciais com autoridade e
+                        elegância.</p>
+                    <ul class="service-list">
+                        <li>Layout 100% exclusivo</li>
+                        <li>Formulários de contato</li>
+                        <li>Integração com Google Maps</li>
+                    </ul>
+                </div>
+
+                <div class="service-card" data-reveal>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round">
+                            <path d="M13 2L4.5 14H12l-1 8 8.5-12H12l1-8z" />
+                        </svg>
+                    </div>
+                    <h3>Landing Pages de Alta Conversão</h3>
+                    <p>Páginas de vendas diretas e enxutas focadas em converter tráfego pago (Instagram Ads / Google
+                        Ads) em leads.</p>
+                    <ul class="service-list">
+                        <li>Copywriting estruturado</li>
+                        <li>Carregamento ultra-rápido</li>
+                        <li>Botão WhatsApp destacado</li>
+                    </ul>
+                </div>
+
+                <div class="service-card" data-reveal>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round">
+                            <circle cx="9" cy="21" r="1" />
+                            <circle cx="20" cy="21" r="1" />
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                        </svg>
+                    </div>
+                    <h3>Lojas Virtuais & Catálogos</h3>
+                    <p>Experiência de e-commerce moderna e fluida para expor produtos com facilidade e vender direto no
+                        WhatsApp ou checkout.</p>
+                    <ul class="service-list">
+                        <li>Catálogo de produtos dinâmico</li>
+                        <li>Sacola de compras em tempo real</li>
+                        <li>Visualização otimizada no celular</li>
+                    </ul>
+                </div>
+
+                <div class="service-card" data-reveal>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round">
+                            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                        </svg>
+                    </div>
+                    <h3>Redesign & Modernização</h3>
+                    <p>Transformação de sites desatualizados e lentos em plataformas modernas com padrão de código 2026.
+                    </p>
+                    <ul class="service-list">
+                        <li>Melhoria na pontuação do Google</li>
+                        <li>Adaptação para mobile</li>
+                        <li>Nova identidade visual</li>
+                    </ul>
+                </div>
+
+                <div class="service-card" data-reveal>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round">
+                            <rect x="5" y="2" width="14" height="20" rx="2" />
+                            <line x1="12" y1="18" x2="12.01" y2="18" />
+                        </svg>
+                    </div>
+                    <h3>Mobile-First & Responsividade</h3>
+                    <p>Desenvolvimento focado primeiro em smartphones, garantindo que mais de 80% dos seus clientes
+                        naveguem perfeitamente.</p>
+                    <ul class="service-list">
+                        <li>Menus de navegação fluida</li>
+                        <li>Botões de toque ergonomicos</li>
+                        <li>Imagens leves e otimizadas</li>
+                    </ul>
+                </div>
+
+                <div class="service-card" data-reveal>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                    </div>
+                    <h3>Otimização SEO Local</h3>
+                    <p>Estruturação de metadados, schema orgânico e velocidade de carregamento para seu site ser
+                        encontrado no Google.</p>
+                    <ul class="service-list">
+                        <li>Tags OpenGraph e Meta Tags</li>
+                        <li>Indexação acelerada no Google</li>
+                        <li>Palavras-chave do seu nicho</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PROCESSO DE TRABALHO ================= -->
+    <section style="background: rgba(14, 18, 30, 0.4);">
+        <div class="container">
+            <div class="section-head center" data-reveal>
+                <div class="eyebrow">// COMO FUNCIONA</div>
+                <h2>Processo simples, transparente e sem complicações.</h2>
+                <p>Do primeiro contato até a entrega final, você acompanha tudo com clareza.</p>
+            </div>
+
+            <div class="timeline-grid" data-reveal>
+                <div class="timeline-card">
+                    <span class="timeline-step">PASSO 01</span>
+                    <h3>Briefing & Alinhamento</h3>
+                    <p>Entendimento completo sobre o seu negócio, público-alvo, metas de vendas e referências visuais
+                        desejadas.</p>
+                </div>
+
+                <div class="timeline-card">
+                    <span class="timeline-step">PASSO 02</span>
+                    <h3>UI/UX & Protótipo</h3>
+                    <p>Criação do visual exclusivo do site para sua aprovação antes de iniciar a programação.</p>
+                </div>
+
+                <div class="timeline-card">
+                    <span class="timeline-step">PASSO 03</span>
+                    <h3>Desenvolvimento & SEO</h3>
+                    <p>Programação do site com código limpo, otimização de velocidade, testes em mobile e integração
+                        WhatsApp.</p>
+                </div>
+
+                <div class="timeline-card">
+                    <span class="timeline-step">PASSO 04</span>
+                    <h3>Publicação & Treinamento</h3>
+                    <p>Colocamos o site no ar no seu domínio com certificado SSL de segurança e suporte garantido.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CALCULADORA DE ORÇAMENTO INTERATIVA ================= -->
+    <section id="orcamento">
+        <div class="container">
+            <div class="section-head center" data-reveal>
+                <div class="eyebrow">// ORÇAMENTO SIMULADO</div>
+                <h2>Simule seu investimento em segundos.</h2>
+                <p>Selecione os recursos desejados para obter uma estimativa prévia e me enviar direto no WhatsApp.</p>
+            </div>
+
+            <div class="calculator-card" data-reveal>
+                <div class="calc-grid">
+
+                    <div>
+                        <div class="calc-options-title">1. Escolha o Tipo de Site:</div>
+                        <div class="calc-radio-group">
+                            <div class="calc-option selected"
+                                onclick="selectType('landing', 650, '3 a 5 dias úteis', this)">
+                                <div class="calc-option-info">
+                                    <h4>Landing Page (Página Única)</h4>
+                                    <p>Ideal para campanhas, lançamentos e captação rápida de leads.</p>
+                                </div>
+                                <span class="calc-price-tag">R$ 650</span>
+                            </div>
+
+                            <div class="calc-option"
+                                onclick="selectType('institucional', 980, '5 a 8 dias úteis', this)">
+                                <div class="calc-option-info">
+                                    <h4>Site Institucional Completo</h4>
+                                    <p>Multi-páginas para empresas (Início, Sobre, Serviços, Galeria, Contato).</p>
+                                </div>
+                                <span class="calc-price-tag">R$ 980</span>
+                            </div>
+
+                            <div class="calc-option" onclick="selectType('ecommerce', 1450, '8 a 12 dias úteis', this)">
+                                <div class="calc-option-info">
+                                    <h4>Loja Virtual / Catálogo com Carrinho</h4>
+                                    <p>Vitrine de produtos com sacola de compras e checkout WhatsApp.</p>
+                                </div>
+                                <span class="calc-price-tag">R$ 1.450</span>
+                            </div>
+                        </div>
+
+                        <div class="calc-options-title">2. Adicionais Opcionais:</div>
+                        <div class="calc-extras-grid">
+                            <label class="calc-extra-item">
+                                <input type="checkbox" onchange="updateCalcTotal()" id="ext-whatsapp" data-price="120"
+                                    data-name="Botão WhatsApp Inteligente">
+                                <span>WhatsApp Inteligente (+R$ 120)</span>
+                            </label>
+                            <label class="calc-extra-item">
+                                <input type="checkbox" onchange="updateCalcTotal()" id="ext-seo" data-price="180"
+                                    data-name="Otimização SEO Pro Google">
+                                <span>SEO Pro Google (+R$ 180)</span>
+                            </label>
+                            <label class="calc-extra-item">
+                                <input type="checkbox" onchange="updateCalcTotal()" id="ext-anim" data-price="150"
+                                    data-name="Animações & Efeitos 3D">
+                                <span>Animações 3D Premium (+R$ 150)</span>
+                            </label>
+                            <label class="calc-extra-item">
+                                <input type="checkbox" onchange="updateCalcTotal()" id="ext-express" data-price="250"
+                                    data-name="Entrega Expressa (48h-72h)">
+                                <span>Entrega Expressa 72h (+R$ 250)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="calc-result-box">
+                            <span class="calc-result-label">Investimento Estimado</span>
+                            <div class="calc-total-display" id="calcTotal">R$ 650,00</div>
+                            <div class="calc-delivery-estimate" id="calcDelivery">⚡ Prazo estimado: 3 a 5 dias úteis
+                            </div>
+
+                            <p style="font-size: 12.5px; color: var(--text-dimmed); margin-bottom: 20px;">*Valores
+                                informativos para estimativa inicial. Condições de pagamento parcelado via PIX ou
+                                cartão.</p>
+
+                            <button onclick="sendCalcToWhatsApp()" class="btn btn-emerald btn-lg btn-full">
+                                Solicitar este Projeto no WhatsApp 🚀
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FAQ SECTION ================= -->
+    <section id="faq">
+        <div class="container">
+            <div class="section-head center" data-reveal>
+                <div class="eyebrow">// DÚVIDAS FREQUENTES</div>
+                <h2>Tudo o que você precisa saber antes de contratar.</h2>
+            </div>
+
+            <div class="faq-container" data-reveal>
+
+                <div class="faq-item open">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Qual é o prazo médio de entrega de um site?
+                        <div class="faq-icon">▼</div>
+                    </div>
+                    <div class="faq-answer">
+                        O prazo médio varia de 3 a 8 dias úteis para Landing Pages e Sites Institucionais, e de 8 a 12
+                        dias para Lojas Virtuais, dependendo do envio das informações e fotos pelo cliente.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        O site vai funcionar bem no celular?
+                        <div class="faq-icon">▼</div>
+                    </div>
+                    <div class="faq-answer">
+                        Com certeza! Todos os projetos são desenvolvidos com metodologia Mobile-First, garantindo
+                        perfeito funcionamento em smartphones, tablets e computadores de qualquer resolução.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Preciso pagar mensalidade pelo site?
+                        <div class="faq-icon">▼</div>
+                    </div>
+                    <div class="faq-answer">
+                        Não cobro mensalidades recorrentes pelo desenvolvimento! Os únicos custos anuais de terceiros
+                        são a sua hospedagem e seu domínio (ex: suanome.com.br, cerca de R$ 40/ano no Registro.br). Te
+                        auxilio em todo o processo de contratação.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Como funciona a forma de pagamento?
+                        <div class="faq-icon">▼</div>
+                    </div>
+                    <div class="faq-answer">
+                        Trabalhamos geralmente com 50% de sinal no início do projeto e 50% na entrega após aprovação
+                        final do site. Aceito PIX e cartão de crédito.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Terei suporte após a entrega do site?
+                        <div class="faq-icon">▼</div>
+                    </div>
+                    <div class="faq-answer">
+                        Sim! Ofereço 30 dias de garantia e suporte gratuito pós-entrega para tirar dúvidas, ajustes
+                        finos e garantir que tudo continue rodando perfeitamente.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTATO & CTA ================= -->
+    <section id="contato" style="background: rgba(14, 18, 30, 0.4);">
+        <div class="container">
+            <div class="contact-box">
+
+                <div data-reveal>
+                    <div class="eyebrow">// VAMOS CONVERSAR</div>
+                    <h2
+                        style="font-family: var(--font-display); font-size: clamp(32px, 3.5vw, 44px); font-weight: 700; margin-bottom: 16px;">
+                        Pronto para transformar a presença digital da sua empresa?</h2>
+                    <p style="color: var(--text-muted); font-size: 16px; margin-bottom: 30px;">Entre em contato direto
+                        pelo WhatsApp ou e-mail. Respondo rápido para tirar suas dúvidas e criar uma proposta exclusiva
+                        para o seu negócio.</p>
+
+                    <div class="status-badge" style="margin-bottom: 24px;">
+                        <span>⚡ Tempo médio de resposta: &lt; 20 minutos</span>
+                    </div>
+                </div>
+
+                <div class="contact-methods" data-reveal>
+
+                    <div class="contact-method-card">
+                        <div class="method-left">
+                            <div class="method-icon">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg>
+                            </div>
+                            <div class="method-info">
+                                <span class="title">WhatsApp Direto</span>
+                                <span class="val">(71) 9 9999-9999</span>
+                            </div>
+                        </div>
+                        <button class="copy-btn"
+                            onclick="copyToClipboard('(71) 9 9999-9999', 'Telefone copiado!')">Copiar</button>
+                    </div>
+
+                    <div class="contact-method-card">
+                        <div class="method-left">
+                            <div class="method-icon">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                            </div>
+                            <div class="method-info">
+                                <span class="title">E-mail Profissional</span>
+                                <span class="val">contato@seu.dev</span>
+                            </div>
+                        </div>
+                        <button class="copy-btn"
+                            onclick="copyToClipboard('contato@seu.dev', 'E-mail copiado!')">Copiar</button>
+                    </div>
+
+                    <a href="https://wa.me/5571999999999?text=Ol%C3%A1!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento."
+                        target="_blank" rel="noopener" class="btn btn-emerald btn-lg btn-full"
+                        style="margin-top: 10px;">
+                        Chamar no WhatsApp Agora 💬
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <a href="#inicio" class="logo" style="font-size: 18px;">
+                    <span class="logo-dot"></span>
+                    seu<span>.dev</span>
+                </a>
+                <p style="margin-top: 6px; font-size: 13px;">Desenvolvimento de sites profissionais de alta performance.
+                </p>
+            </div>
+
+            <div>
+                <span>© <span id="year">2026</span> seu.dev. Todos os direitos reservados.</span>
+            </div>
+
+            <button class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})"
+                aria-label="Voltar ao Topo">
+                ▲
+            </button>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Popup -->
+    <div id="toast">
+        <span>✓</span> <span id="toastMsg">Copiado com sucesso!</span>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        // Automatic Current Year Update
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mouse Ambient Spotlight Effect
+        const spotlight = document.getElementById('spotlight');
+        window.addEventListener('mousemove', (e) => {
+            spotlight.style.left = e.clientX + 'px';
+            spotlight.style.top = e.clientY + 'px';
+        }, { passive: true });
+
+        // Navbar Scroll Glassmorphism State
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }, { passive: true });
+
+        // Mobile Menu Drawer Controls
+        const burgerBtn = document.getElementById('burgerBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+
+        burgerBtn.addEventListener('click', () => {
+            mobileDrawer.classList.toggle('open');
+        });
+
+        function closeDrawer() {
+            mobileDrawer.classList.remove('open');
+        }
+
+        // Hero Mac Simulator Tab Switcher
+        const heroMockImg = document.getElementById('heroMockImg');
+        const typedUrl = document.getElementById('typedUrl');
+        const heroMockCaption = document.getElementById('heroMockCaption');
+        const tabs = document.querySelectorAll('.browser-tab');
+
+        const previewsData = [
+            {
+                url: 'levy-barber.vercel.app',
+                img: 'https://images.unsplash.com/photo-1593702295094-aea22597af65?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                caption: 'Case #1: Barbearia Alfa & Agendamento'
+            },
+            {
+                url: 'estetica-br.vercel.app',
+                img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1200&auto=format&fit=crop',
+                caption: 'Case #2: Estética BR & Procedimentos'
+            },
+            {
+                url: 'carla-lojasss.vercel.app',
+                img: 'https://images.unsplash.com/photo-1750603247133-1fd1b4e4aca4?fm=jpg&q=80&w=1000&auto=format&fit=crop',
+                caption: 'Case #3: Carla Lojas & E-Commerce'
+            }
+        ];
+
+        function switchHeroPreview(index) {
+            tabs.forEach((t, i) => t.classList.toggle('active', i === index));
+            const data = previewsData[index];
+            typedUrl.textContent = data.url;
+            heroMockImg.style.opacity = '0';
+            setTimeout(() => {
+                heroMockImg.src = data.img;
+                heroMockCaption.textContent = data.caption;
+                heroMockImg.style.opacity = '1';
+            }, 200);
+        }
+
+        // Auto Cycle Hero Simulator every 6 seconds
+        let heroCycleIdx = 0;
+        setInterval(() => {
+            heroCycleIdx = (heroCycleIdx + 1) % previewsData.length;
+            switchHeroPreview(heroCycleIdx);
+        }, 6000);
+
+        // Project Portfolio Filter Tabs
+        function filterProjects(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                const cat = card.getAttribute('data-category');
+                if (category === 'todos' || cat === category) {
+                    card.style.display = 'grid';
+                    setTimeout(() => card.style.opacity = '1', 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Interactive Budget Calculator Logic
+        let currentBasePrice = 650;
+        let currentBaseName = 'Landing Page';
+        let currentDelivery = '3 a 5 dias úteis';
+
+        function selectType(type, price, delivery, el) {
+            document.querySelectorAll('.calc-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+
+            currentBasePrice = price;
+            currentDelivery = delivery;
+
+            if (type === 'landing') currentBaseName = 'Landing Page';
+            if (type === 'institucional') currentBaseName = 'Site Institucional';
+            if (type === 'ecommerce') currentBaseName = 'Loja Virtual / Catálogo';
+
+            updateCalcTotal();
+        }
+
+        function updateCalcTotal() {
+            let total = currentBasePrice;
+
+            const checkboxes = document.querySelectorAll('.calc-extras-grid input[type="checkbox"]');
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    total += parseInt(cb.getAttribute('data-price'));
+                }
+            });
+
+            document.getElementById('calcTotal').textContent = 'R$ ' + total.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+            document.getElementById('calcDelivery').textContent = '⚡ Prazo estimado: ' + currentDelivery;
+        }
+
+        function sendCalcToWhatsApp() {
+            let message = `Olá! Simulei um orçamento no seu site:\n\n📌 *Tipo de Projeto:* ${currentBaseName}\n`;
+
+            const checkboxes = document.querySelectorAll('.calc-extras-grid input[type="checkbox"]');
+            let selectedExtras = [];
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    selectedExtras.push(cb.getAttribute('data-name'));
+                }
+            });
+
+            if (selectedExtras.length > 0) {
+                message += `✨ *Adicionais:* ${selectedExtras.join(', ')}\n`;
+            }
+
+            const totalText = document.getElementById('calcTotal').textContent;
+            message += `💰 *Valor Estimado:* ${totalText}\n⏱️ *Prazo:* ${currentDelivery}\n\nGostaria de agendar uma conversa para dar andamento!`;
+
+            const encoded = encodeURIComponent(message);
+            window.open(`https://wa.me/5571999999999?text=${encoded}`, '_blank');
+        }
+
+        // FAQ Accordion Toggle
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const isOpen = item.classList.contains('open');
+
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+
+            if (!isOpen) {
+                item.classList.add('open');
+            }
+        }
+
+        // Toast Notification System
+        function copyToClipboard(text, successMsg) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(successMsg);
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Scroll Reveal Observer
+        const revealElements = document.querySelectorAll('[data-reveal]');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
